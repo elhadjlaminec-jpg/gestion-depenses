@@ -1,12 +1,11 @@
 <?php
-// UPDATE : affiche le formulaire pré-rempli, puis enregistre les changements
 require 'config.php';
 require 'fonctions.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 $erreurs = [];
 
-// 1. Le formulaire a été envoyé : on vérifie puis on met à jour
+// formulaire envoyé
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreurs = verifierDepense($_POST, $categories);
     if (!$erreurs) {
@@ -27,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// 2. On récupère la dépense à modifier
+// récupérer la dépense
 $requete = $pdo->prepare('SELECT * FROM depenses WHERE id = :id');
 $requete->execute(['id' => $id]);
 $depense = $requete->fetch();
@@ -37,7 +36,7 @@ if (!$depense) {
     die('Dépense introuvable. <a href="index.php">Retour</a>');
 }
 
-// En cas d'erreur, on garde ce que l'utilisateur avait tapé
+// si erreur on garde la saisie
 if ($erreurs) {
     $depense = array_merge($depense, $_POST);
 }
@@ -52,7 +51,7 @@ if ($erreurs) {
 </head>
 <body>
   <header class="entete">
-    <h1>✏️ Modifier une dépense</h1>
+    <h1>Modifier une dépense</h1>
   </header>
 
   <main>
