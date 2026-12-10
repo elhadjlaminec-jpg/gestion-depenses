@@ -1,5 +1,5 @@
 <?php
-// DELETE : supprime une dépense (appelé en POST depuis index.php)
+// suppression (en POST)
 require 'config.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
