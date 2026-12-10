@@ -2,22 +2,22 @@
 require 'config.php';
 require 'fonctions.php';
 
-// 1. Le mois affiché : celui de l'URL (?mois=2026-12) ou le mois en cours
+// mois choisi (sinon mois actuel)
 $mois = $_GET['mois'] ?? date('Y-m');
 if (!preg_match('/^\d{4}-\d{2}$/', $mois)) {
     $mois = date('Y-m');
 }
 $debut = $mois . '-01';
-$fin = date('Y-m-t', strtotime($debut)); // dernier jour du mois
+$fin = date('Y-m-t', strtotime($debut));
 
-// 2. READ : les dépenses du mois (requête préparée = protection contre l'injection SQL)
+// dépenses du mois
 $requete = $pdo->prepare(
     'SELECT * FROM depenses WHERE date_depense BETWEEN :debut AND :fin ORDER BY date_depense DESC, id DESC'
 );
 $requete->execute(['debut' => $debut, 'fin' => $fin]);
 $depenses = $requete->fetchAll();
 
-// 3. Le total par catégorie, calculé par MySQL avec SUM et GROUP BY
+// total par catégorie
 $requete = $pdo->prepare(
     'SELECT categorie, SUM(montant) AS total FROM depenses
      WHERE date_depense BETWEEN :debut AND :fin
@@ -28,7 +28,6 @@ $totauxParCategorie = $requete->fetchAll();
 
 $totalDuMois = array_sum(array_column($totauxParCategorie, 'total'));
 
-// Message de confirmation après un ajout, une modification ou une suppression
 $messages = [
     'ajout' => 'Dépense ajoutée.',
     'modif' => 'Dépense modifiée.',
@@ -46,7 +45,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? '';
 </head>
 <body>
   <header class="entete">
-    <h1>💶 Mes dépenses</h1>
+    <h1>Mes dépenses</h1>
     <form method="get" class="choix-mois">
       <label for="mois">Mois</label>
       <input type="month" id="mois" name="mois" value="<?= e($mois) ?>" onchange="this.form.submit()">
@@ -58,7 +57,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? '';
       <p class="alerte succes"><?= e($message) ?></p>
     <?php endif; ?>
 
-    <!-- Résumé du mois -->
+    <!-- résumé -->
     <section class="carte">
       <h2>Total du mois : <span class="montant"><?= euros($totalDuMois) ?></span></h2>
       <?php if ($totauxParCategorie): ?>
@@ -75,7 +74,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? '';
       <?php endif; ?>
     </section>
 
-    <!-- CREATE : formulaire d'ajout -->
+    <!-- ajout -->
     <section class="carte">
       <h2>Ajouter une dépense</h2>
       <form method="post" action="ajouter.php" class="formulaire">
@@ -91,7 +90,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? '';
       </form>
     </section>
 
-    <!-- Liste des dépenses du mois -->
+    <!-- liste -->
     <section class="carte">
       <h2>Détail</h2>
       <?php if (!$depenses): ?>
@@ -111,7 +110,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? '';
                 <td>
                   <div class="actions">
                   <a href="modifier.php?id=<?= $depense['id'] ?>">Modifier</a>
-                  <!-- DELETE : on supprime avec un formulaire POST, jamais avec un simple lien -->
                   <form method="post" action="supprimer.php" onsubmit="return confirm('Supprimer cette dépense ?')">
                     <input type="hidden" name="id" value="<?= $depense['id'] ?>">
                     <button type="submit" class="lien-danger">Supprimer</button>
