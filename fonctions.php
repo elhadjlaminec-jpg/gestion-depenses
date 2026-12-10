@@ -1,20 +1,18 @@
 <?php
-// Petites fonctions utilisées sur plusieurs pages
 
-// Protège l'affichage contre le code HTML/JS malveillant (faille XSS)
+// contre les failles XSS
 function e($texte)
 {
     return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
 }
 
-// 1234.5 -> "1 234,50 €"
+// format en euros
 function euros($montant)
 {
     return number_format((float) $montant, 2, ',', ' ') . ' €';
 }
 
-// Vérifie les données d'un formulaire de dépense.
-// Renvoie un tableau d'erreurs (vide si tout est correct).
+// renvoie la liste des erreurs du formulaire
 function verifierDepense($donnees, $categories)
 {
     $erreurs = [];
