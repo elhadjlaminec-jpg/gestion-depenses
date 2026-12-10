@@ -1,4 +1,4 @@
-/* ===== Base ===== */
+/* base */
 :root {
   --principal: #2563eb;  /* bleu */
   --fond: #f3f5f9;
@@ -17,7 +17,7 @@ body {
 
 main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 
-/* ===== En-tête ===== */
+/* en-tête */
 .entete {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
   padding: 1rem 1.5rem; background: var(--principal); color: white;
@@ -25,7 +25,7 @@ main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 .entete h1 { margin: 0; font-size: 1.5rem; }
 .choix-mois { display: flex; align-items: center; gap: .5rem; }
 
-/* ===== Cartes ===== */
+/* cartes */
 .carte {
   background: white; border-radius: 12px; padding: 1.2rem 1.5rem; margin-bottom: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
@@ -33,7 +33,7 @@ main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 .carte h2 { margin-top: 0; font-size: 1.2rem; }
 .montant { color: var(--principal); font-weight: bold; white-space: nowrap; }
 
-/* ===== Totaux par catégorie ===== */
+/* totaux par catégorie */
 .categories { list-style: none; padding: 0; margin: 0; }
 .categories li {
   display: grid; grid-template-columns: 120px 1fr 100px; align-items: center; gap: 1rem; padding: .4rem 0;
@@ -42,7 +42,7 @@ main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 .barre { height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
 .barre span { display: block; height: 100%; background: var(--principal); }
 
-/* ===== Formulaires ===== */
+/* formulaires */
 .formulaire { display: flex; flex-wrap: wrap; gap: .6rem; }
 .formulaire.colonne { flex-direction: column; max-width: 400px; }
 .formulaire label { display: flex; flex-direction: column; gap: .3rem; font-weight: bold; }
@@ -52,7 +52,7 @@ button { background: var(--principal); color: white; border: none; cursor: point
 button:hover { opacity: .85; }
 .boutons { display: flex; align-items: center; gap: 1rem; }
 
-/* ===== Tableau ===== */
+/* tableau */
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
 th { font-size: .85rem; color: #6b7280; text-transform: uppercase; }
@@ -62,7 +62,7 @@ th { font-size: .85rem; color: #6b7280; text-transform: uppercase; }
 .actions form { margin: 0; }
 .lien-danger { background: none; color: var(--danger); padding: 0; text-decoration: underline; }
 
-/* ===== Messages ===== */
+/* messages */
 .alerte { padding: .8rem 1rem; border-radius: 8px; }
 .succes { background: #dcfce7; color: #166534; }
 .erreur { background: #fee2e2; color: #991b1b; }
@@ -70,7 +70,7 @@ th { font-size: .85rem; color: #6b7280; text-transform: uppercase; }
 
 .pied { text-align: center; color: #6b7280; font-size: .85rem; padding: 1rem; }
 
-/* ===== Téléphone ===== */
+/* téléphone */
 @media (max-width: 600px) {
   .categories li { grid-template-columns: 90px 1fr 80px; gap: .5rem; }
   th:nth-child(3), td:nth-child(3) { display: none; } /* on cache la catégorie */
