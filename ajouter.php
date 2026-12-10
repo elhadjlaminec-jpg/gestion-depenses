@@ -1,5 +1,5 @@
 <?php
-// CREATE : enregistre une nouvelle dépense envoyée par le formulaire de index.php
+// ajout d'une dépense
 require 'config.php';
 require 'fonctions.php';
 
@@ -24,6 +24,5 @@ $requete->execute([
     'date_depense' => $_POST['date_depense'],
 ]);
 
-// On revient sur le mois de la dépense ajoutée
 header('Location: index.php?message=ajout&mois=' . substr($_POST['date_depense'], 0, 7));
 exit;
